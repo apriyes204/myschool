@@ -1,0 +1,13 @@
+toml
+[phases.setup]
+nixPkgs = ['php83', 'php83Packages.composer', 'nodejs_20', 'php83Extensions.gd', 'php83Extensions.zip', 'php83Extensions.intl', 'php83Extensions.pdo_mysql']
+
+[phases.build]
+cmds = [
+    'composer install --no-dev --optimize-autoloader',
+    'npm ci',
+    'npm run build'
+]
+
+[start]
+cmd = 'php artisan migrate --force && php artisan storage:link && php artisan optimize && php artisan serve --host=0.0.0.0 --port=$PORT'
